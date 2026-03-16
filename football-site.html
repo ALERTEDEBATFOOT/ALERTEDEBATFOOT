@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALERTEDEBATFOOT — L'actualité football</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface2: #1e1e1e;
+    --border: rgba(255,255,255,0.08);
+    --accent: #e8c84a;
+    --accent2: #e03030;
+    --text: #f0ede6;
+    --muted: #888580;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; width: 100%; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex; gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active { color: var(--accent); }
+  .nav-right {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .search-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); padding: 6px 14px;
+    border-radius: 2px; cursor: pointer;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: var(--font-body);
+    transition: all 0.2s;
+  }
+  .search-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--accent2);
+    height: 36px; overflow: hidden;
+    display: flex; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .ticker-label {
+    background: rgba(0,0,0,0.4);
+    padding: 0 14px;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    white-space: nowrap; height: 100%;
+    display: flex; align-items: center;
+  }
+  .ticker-track {
+    display: flex; gap: 0;
+    animation: ticker-scroll 30s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-size: 12px; font-weight: 400;
+    padding: 0 2rem; letter-spacing: 0.05em;
+  }
+  .ticker-item strong { font-weight: 500; }
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    min-height: 560px;
+  }
+  .hero-main {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.4) 60%, transparent 100%),
+      linear-gradient(135deg, #1a0a0a 0%, #0a0a1e 50%, #0a1a0a 100%);
+  }
+  .hero-stadium {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 50% 30%, rgba(232,200,74,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 60% at 20% 70%, rgba(224,48,48,0.04) 0%, transparent 60%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(0deg, rgba(255,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+    height: 100%;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent2);
+    color: #fff; font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 500; padding: 4px 10px;
+    margin-bottom: 1rem;
+    width: fit-content;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    line-height: 1.0;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 1rem;
+    max-width: 700px;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-family: var(--font-serif);
+    color: var(--accent);
+  }
+  .hero-excerpt {
+    color: rgba(240,237,230,0.65);
+    font-size: 15px; line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-meta {
+    display: flex; align-items: center; gap: 1.5rem;
+    font-size: 12px; color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .hero-meta .author { color: var(--accent); font-weight: 500; }
+  .read-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent);
+    color: #0a0a0a; padding: 10px 20px;
+    font-size: 12px; letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 500;
+    border: none; cursor: pointer;
+    transition: background 0.2s;
+    font-family: var(--font-body);
+  }
+  .read-btn:hover { background: #f0d45a; }
+
+  /* HERO SIDEBAR */
+  .hero-sidebar {
+    border-left: 1px solid var(--border);
+    display: flex; flex-direction: column;
+  }
+  .sidebar-scores {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-title {
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1rem;
+  }
+  .score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.9rem 1rem;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .score-card:hover { border-color: rgba(255,255,255,0.2); }
+  .score-card:last-child { margin-bottom: 0; }
+  .score-comp {
+    font-size: 10px; color: var(--muted);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .score-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .score-team { font-size: 13px; font-weight: 400; flex: 1; }
+  .score-num {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--accent);
+    min-width: 20px; text-align: center;
+  }
+  .score-live {
+    font-size: 10px; color: var(--accent2);
+    letter-spacing: 0.1em; font-weight: 500;
+    text-align: center; margin-top: 6px;
+  }
+  .score-live-dot {
+    display: inline-block; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--accent2);
+    margin-right: 5px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .sidebar-trending {
+    padding: 1.5rem;
+    flex: 1;
+  }
+  .trending-item {
+    display: flex; gap: 12px;
+    align-items: flex-start;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .trending-item:last-child { border-bottom: none; }
+  .trending-num {
+    font-family: var(--font-display);
+    font-size: 1.6rem; color: var(--border);
+    min-width: 28px; line-height: 1;
+    margin-top: 2px;
+  }
+  .trending-title {
+    font-size: 13px; line-height: 1.45;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+  .trending-item:hover .trending-title { color: var(--accent); }
+  .trending-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  /* ── ARTICLE CONTENT ── */
+  .article-section {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .section-line {
+    flex: 1; height: 1px;
+    background: var(--border);
+  }
+  .section-label-accent { color: var(--accent); }
+
+  /* ── ARTICLE GRID ── */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+  .article-card {
+    background: var(--bg);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .article-card:hover { background: var(--surface); }
+  .article-card-img {
+    width: 100%; aspect-ratio: 16/9;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .article-fake-img {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .img-psg { background: linear-gradient(135deg, #001440 0%, #003087 50%, #e30613 100%); }
+  .img-rm { background: linear-gradient(135deg, #f0f0f0 0%, #c9a227 50%, #ffffff 100%); }
+  .img-barca { background: linear-gradient(135deg, #a50044 0%, #004d98 100%); }
+  .img-city { background: linear-gradient(135deg, #6cabdd 0%, #1c2c5b 100%); }
+  .img-inter { background: linear-gradient(135deg, #010e80 0%, #000000 50%, #010e80 100%); }
+  .img-bayer { background: linear-gradient(135deg, #e32221 0%, #000000 100%); }
+
+  .article-tag {
+    font-size: 10px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    font-weight: 500; margin-bottom: 8px;
+  }
+  .article-tag.red { color: var(--accent2); }
+  .article-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.05rem; line-height: 1.4;
+    color: var(--text); margin-bottom: 0.6rem;
+  }
+  .article-card:hover .article-card-title { color: var(--accent); }
+  .article-card-excerpt {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.6; margin-bottom: 1rem;
+  }
+  .article-card-meta {
+    font-size: 11px; color: rgba(136,133,128,0.6);
+    display: flex; gap: 1rem;
+  }
+
+  /* ── BIG ARTICLE FEATURE ── */
+  .big-feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    margin-bottom: 1px;
+  }
+  .big-feature-content {
+    padding: 2.5rem;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+  }
+  .big-feature-img {
+    min-height: 360px;
+    position: relative; overflow: hidden;
+  }
+  .big-feature-img-bg {
+    position: absolute; inset: 0;
+  }
+  .big-article-title {
+    font-family: var(--font-display);
+    font-size: 2.6rem; line-height: 1.05;
+    letter-spacing: 0.02em;
+    color: var(--text); margin-bottom: 1rem;
+  }
+  .big-article-excerpt {
+    font-size: 14px; line-height: 1.75;
+    color: rgba(240,237,230,0.6);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-band {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 0;
+    margin: 2rem 0;
+    overflow-x: auto;
+  }
+  .stats-inner {
+    display: flex; gap: 0;
+    min-width: fit-content;
+  }
+  .stat-item {
+    padding: 0 2.5rem;
+    border-right: 1px solid var(--border);
+    min-width: 140px;
+  }
+  .stat-item:first-child { padding-left: 2rem; }
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 2.2rem; color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .stat-change {
+    font-size: 11px; color: #4caf80;
+    margin-top: 2px;
+  }
+
+  /* ── MATCH PREVIEW ── */
+  .match-preview {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 1px;
+    position: relative; overflow: hidden;
+  }
+  .match-preview::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(232,200,74,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .match-preview-label {
+    text-align: center;
+    font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent);
+    font-weight: 500; margin-bottom: 1.5rem;
+  }
+  .match-teams {
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .match-team {
+    flex: 1; text-align: center;
+  }
+  .match-team-badge {
+    width: 60px; height: 60px; border-radius: 50%;
+    margin: 0 auto 0.6rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; font-weight: 700;
+    font-family: var(--font-display);
+    letter-spacing: 0.05em;
+  }
+  .badge-psg { background: linear-gradient(135deg, #001440, #003087); border: 2px solid rgba(227,6,19,0.4); color: #fff; }
+  .badge-che { background: linear-gradient(135deg, #034694, #001c5a); border: 2px solid rgba(3,70,148,0.6); color: #fff; }
+  .match-team-name {
+    font-family: var(--font-display); font-size: 1.3rem;
+    letter-spacing: 0.05em;
+  }
+  .match-team-sub {
+    font-size: 11px; color: var(--muted); margin-top: 2px;
+  }
+  .match-vs {
+    text-align: center; padding: 0 1rem;
+  }
+  .match-score-big {
+    font-family: var(--font-display);
+    font-size: 3rem; line-height: 1;
+    color: var(--text);
+  }
+  .match-score-big .dash { color: var(--muted); margin: 0 4px; }
+  .match-score-first { font-size: 11px; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .match-score-info { font-size: 11px; color: var(--accent2); margin-top: 6px; letter-spacing: 0.06em; }
+  .match-time {
+    text-align: center;
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+  }
+  .match-time-highlight { color: var(--accent); font-weight: 500; }
+
+  /* ── CLASSEMENT ── */
+  .classement {
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .classement-head {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .classement-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 32px 32px 32px 32px 48px;
+    gap: 8px;
+    padding: 0.7rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; align-items: center;
+  }
+  .classement-row:last-child { border-bottom: none; }
+  .classement-row:hover { background: rgba(255,255,255,0.02); }
+  .classement-head .classement-row {
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding-top: 0.7rem; padding-bottom: 0.7rem;
+    cursor: default;
+  }
+  .classement-head .classement-row:hover { background: none; }
+  .rank { font-weight: 400; color: var(--muted); text-align: center; }
+  .rank.top3 { color: var(--accent); font-weight: 500; }
+  .team-name { font-weight: 400; }
+  .team-name strong { font-weight: 500; }
+  .pts { font-family: var(--font-display); font-size: 1rem; color: var(--accent); text-align: center; }
+  .stat-col { text-align: center; color: var(--muted); }
+  .form-dots { display: flex; gap: 3px; }
+  .form-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .form-dot.w { background: #4caf80; }
+  .form-dot.d { background: var(--muted); }
+  .form-dot.l { background: var(--accent2); }
+
+  /* ── BOTTOM GRID ── */
+  .bottom-section {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 2rem;
+    padding: 3rem 0;
+  }
+
+  /* ── OPINION / LONG FORM ── */
+  .long-form {
+    border-left: 3px solid var(--accent);
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .long-form-tag {
+    font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent);
+    font-weight: 500; margin-bottom: 8px;
+  }
+  .long-form-title {
+    font-family: var(--font-serif);
+    font-size: 1.5rem; font-style: italic;
+    line-height: 1.3; margin-bottom: 0.5rem;
+  }
+  .long-form-author { font-size: 12px; color: var(--muted); }
+
+  /* ── TRANSFERS ── */
+  .transfer-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .transfer-item:last-child { border-bottom: none; }
+  .transfer-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500;
+    flex-shrink: 0; border: 1px solid var(--border);
+  }
+  .transfer-body { flex: 1; }
+  .transfer-name { font-size: 13px; font-weight: 500; }
+  .transfer-detail { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .transfer-badge {
+    font-size: 10px; padding: 3px 8px;
+    border-radius: 2px; font-weight: 500;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .tb-done { background: rgba(76,175,128,0.15); color: #4caf80; }
+  .tb-rumour { background: rgba(232,200,74,0.12); color: var(--accent); }
+  .tb-hot { background: rgba(224,48,48,0.15); color: var(--accent2); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--muted); font-size: 12px;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem; color: var(--text);
+  }
+  .footer-logo span { color: var(--accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-sidebar { display: none; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .big-feature { grid-template-columns: 1fr; }
+    .bottom-section { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ALERTEDEBATFOOT</div>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Accueil</a></li>
+    <li><a href="#">Ligue 1</a></li>
+    <li><a href="#">Champions League</a></li>
+    <li><a href="#">Transferts</a></li>
+    <li><a href="#">Équipes</a></li>
+    <li><a href="#">Tactique</a></li>
+    <li><a href="#">Vidéos</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="search-btn">Rechercher</button>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-label">Live</div>
+  <div style="overflow: hidden; flex: 1;">
+    <div class="ticker-track">
+      <span class="ticker-item"><strong>Chelsea – PSG</strong> Retour 8e de finale — Ce soir 21h00</span>
+      <span class="ticker-item"><strong>Ligue 1</strong> PSG 3 – 0 Brest — 75'</span>
+      <span class="ticker-item"><strong>Real Madrid</strong> La Liga — Barça 1 – 1 Real — 88'</span>
+      <span class="ticker-item"><strong>Transfert</strong> Salah prolonge à Liverpool jusqu'en 2027</span>
+      <span class="ticker-item"><strong>Barça</strong> Yamal forfait pour 3 semaines</span>
+      <span class="ticker-item"><strong>CL</strong> Arsenal – Munich ce soir 21h00</span>
+      <span class="ticker-item"><strong>Chelsea – PSG</strong> Retour 8e de finale — Ce soir 21h00</span>
+      <span class="ticker-item"><strong>Ligue 1</strong> PSG 3 – 0 Brest — 75'</span>
+      <span class="ticker-item"><strong>Real Madrid</strong> La Liga — Barça 1 – 1 Real — 88'</span>
+      <span class="ticker-item"><strong>Transfert</strong> Salah prolonge à Liverpool jusqu'en 2027</span>
+      <span class="ticker-item"><strong>Barça</strong> Yamal forfait pour 3 semaines</span>
+      <span class="ticker-item"><strong>CL</strong> Arsenal – Munich ce soir 21h00</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-main">
+    <div class="hero-bg"></div>
+    <div class="hero-stadium"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Champions League — Analyse</span>
+      <h1 class="hero-title">
+        Métamorphosé lors des soirées européennes, le PSG est en train de bâtir <em>sa légende</em>
+      </h1>
+      <p class="hero-excerpt">
+        Il existe dans le football une transformation que seules les grandes équipes savent opérer. Le Real Madrid en a longtemps détenu le secret. Aujourd'hui, ce PSG a trouvé le même interrupteur — et il n'est plus le même club quand l'Europe s'allume.
+      </p>
+      <div class="hero-meta">
+        <span class="author">Rédaction Alertedebatfoot</span>
+        <span>16 mars 2026</span>
+        <span>7 min de lecture</span>
+        <button class="read-btn">Lire l'article →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-sidebar">
+    <div class="sidebar-scores">
+      <p class="sidebar-title">Scores du soir</p>
+
+      <div class="score-card">
+        <p class="score-comp">Ligue 1 — 75'</p>
+        <div class="score-row">
+          <span class="score-team">PSG</span>
+          <span class="score-num">3</span>
+          <span style="color:var(--muted);font-size:11px;">–</span>
+          <span class="score-num" style="color:var(--muted);">0</span>
+          <span class="score-team" style="text-align:right">Brest</span>
+        </div>
+        <p class="score-live"><span class="score-live-dot"></span>En direct</p>
+      </div>
+
+      <div class="score-card">
+        <p class="score-comp">La Liga — 88'</p>
+        <div class="score-row">
+          <span class="score-team">Barça</span>
+          <span class="score-num">1</span>
+          <span style="color:var(--muted);font-size:11px;">–</span>
+          <span class="score-num">1</span>
+          <span class="score-team" style="text-align:right">Real Madrid</span>
+        </div>
+        <p class="score-live"><span class="score-live-dot"></span>En direct</p>
+      </div>
+
+      <div class="score-card">
+        <p class="score-comp">Premier League — Terminé</p>
+        <div class="score-row">
+          <span class="score-team">Arsenal</span>
+          <span class="score-num">2</span>
+          <span style="color:var(--muted);font-size:11px;">–</span>
+          <span class="score-num" style="color:var(--muted);">0</span>
+          <span class="score-team" style="text-align:right">Tottenham</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-trending">
+      <p class="sidebar-title">Tendances</p>
+      <div class="trending-item">
+        <span class="trending-num">01</span>
+        <div>
+          <p class="trending-title">Chelsea – PSG : les compositions probables</p>
+          <p class="trending-meta">Champions League · 2.1k lectures</p>
+        </div>
+      </div>
+      <div class="trending-item">
+        <span class="trending-num">02</span>
+        <div>
+          <p class="trending-title">Leverkusen 2-7 PSG : la nuit qui a tout changé</p>
+          <p class="trending-meta">Analyse · 1.8k lectures</p>
+        </div>
+      </div>
+      <div class="trending-item">
+        <span class="trending-num">03</span>
+        <div>
+          <p class="trending-title">Dembélé, du chaos au Ballon d'Or</p>
+          <p class="trending-meta">Portrait · 1.4k lectures</p>
+        </div>
+      </div>
+      <div class="trending-item">
+        <span class="trending-num">04</span>
+        <div>
+          <p class="trending-title">Arsenal peut-il éliminer le Bayern ?</p>
+          <p class="trending-meta">Champions League · 980 lectures</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-value">29</div>
+        <div class="stat-label">Buts en CL cette saison</div>
+        <div class="stat-change">↑ +4 vs saison dernière</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">7–2</div>
+        <div class="stat-label">Score record à l'extérieur</div>
+        <div class="stat-change">Leverkusen, janv. 2026</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">6</div>
+        <div class="stat-label">Trophées en 2025</div>
+        <div class="stat-change">Sextuplé historique</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">+3</div>
+        <div class="stat-label">Avance Ligue 1</div>
+        <div class="stat-change">↑ Après Brest ce soir</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">5</div>
+        <div class="stat-label">Buts aller vs Chelsea</div>
+        <div class="stat-change">Retour ce soir 21h</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- MATCH PREVIEW -->
+  <div class="match-preview">
+    <p class="match-preview-label">⬟ Ce soir — 8e de finale retour — Champions League</p>
+    <div class="match-teams">
+      <div class="match-team">
+        <div class="match-team-badge badge-che">CHE</div>
+        <p class="match-team-name">Chelsea</p>
+        <p class="match-team-sub">Stamford Bridge · Londres</p>
+      </div>
+      <div class="match-vs">
+        <p class="match-score-first">Match aller</p>
+        <div class="match-score-big">
+          <span>5</span><span class="dash"> – </span><span style="color:var(--muted)">2</span>
+        </div>
+        <p class="match-score-info">PSG mène largement l'ensemble</p>
+      </div>
+      <div class="match-team">
+        <div class="match-team-badge badge-psg">PSG</div>
+        <p class="match-team-name">Paris SG</p>
+        <p class="match-team-sub">Champion d'Europe en titre</p>
+      </div>
+    </div>
+    <div class="match-time">
+      <span>Mardi 17 mars 2026</span>
+      <span class="match-time-highlight">21:00</span>
+      <span>·</span>
+      <span>Stamford Bridge</span>
+      <span>·</span>
+      <span style="color:var(--accent2)">Chelsea doit marquer 4 buts sans en concéder</span>
+    </div>
+  </div>
+
+  <!-- ARTICLES SECTION -->
+  <div class="article-section">
+    <div class="section-header">
+      <span class="section-label section-label-accent">Champions League</span>
+      <div class="section-line"></div>
+      <span class="section-label">Dernières analyses</span>
+    </div>
+
+    <!-- BIG FEATURE -->
+    <div class="big-feature" style="margin-bottom:1px">
+      <div class="big-feature-content">
+        <span class="article-tag">Dossier</span>
+        <h2 class="big-article-title">Ce feu existait déjà bien avant Luis Enrique</h2>
+        <p class="big-article-excerpt">
+          La remontada, le Final 8 de Lisbonne, la sortie de Manchester City… Paris a toujours su se transcender en Europe. Ce qui a changé, c'est qu'il le fait maintenant avec le prestige d'un champion. Et ça change tout dans la tête des adversaires.
+        </p>
+        <div style="display:flex;gap:12px;align-items:center">
+          <button class="read-btn">Lire →</button>
+          <span style="font-size:12px;color:var(--muted)">11 min · Analyse tactique</span>
+        </div>
+      </div>
+      <div class="big-feature-img">
+        <div class="big-feature-img-bg img-psg" style="display:flex;align-items:center;justify-content:center;">
+          <div style="font-family:var(--font-display);font-size:5rem;opacity:0.15;letter-spacing:0.1em;color:#fff">PSG</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-COLUMN GRID -->
+    <div class="articles-grid">
+      <div class="article-card">
+        <div class="article-card-img">
+          <div class="article-fake-img img-rm">
+            <span style="font-family:var(--font-display);font-size:2rem;opacity:0.2;color:#fff">REAL</span>
+          </div>
+        </div>
+        <p class="article-tag">Comparaison</p>
+        <h3 class="article-card-title">Real Madrid, le PSG des années à venir ? L'ADN européen enfin transmis</h3>
+        <p class="article-card-excerpt">Pendant des décennies, Madrid a régné sur les grandes nuits. Paris prend le relais, avec la même capacité à se transcender quand tout s'éteint autour.</p>
+        <div class="article-card-meta"><span>16 mars</span><span>8 min</span></div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-card-img">
+          <div class="article-fake-img img-bayer">
+            <span style="font-family:var(--font-display);font-size:2rem;opacity:0.2;color:#fff">B04</span>
+          </div>
+        </div>
+        <p class="article-tag red">Nuit de légende</p>
+        <h3 class="article-card-title">Leverkusen 2-7 : quand le PSG est entré dans une autre dimension</h3>
+        <p class="article-card-excerpt">Six buteurs. Sept buts. Un record à l'extérieur en C1 pour le club parisien. Le genre de soirée dont on parle encore vingt ans après.</p>
+        <div class="article-card-meta"><span>28 janv.</span><span>5 min</span></div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-card-img">
+          <div class="article-fake-img img-barca">
+            <span style="font-family:var(--font-display);font-size:2rem;opacity:0.2;color:#fff">FCB</span>
+          </div>
+        </div>
+        <p class="article-tag">Preview</p>
+        <h3 class="article-card-title">Chelsea peut-il vraiment renverser l'histoire ce soir ?</h3>
+        <p class="article-card-excerpt">Il faudrait un miracle. L'histoire de la C1 en a produit plusieurs. Mais ce PSG n'est plus celui qui s'effondrait face à l'adversité.</p>
+        <div class="article-card-meta"><span>16 mars</span><span>6 min</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom-section">
+    <div>
+
+      <!-- SECTION LIGUE 1 -->
+      <div class="section-header" style="margin-bottom:1.5rem">
+        <span class="section-label section-label-accent">Ligue 1</span>
+        <div class="section-line"></div>
+        <span class="section-label">Classement</span>
+      </div>
+
+      <div class="classement">
+        <div class="classement-head">
+          <div class="classement-row" style="border:none;padding-bottom:0">
+            <span></span>
+            <span>Équipe</span>
+            <span style="text-align:center">J</span>
+            <span style="text-align:center">G</span>
+            <span style="text-align:center">N</span>
+            <span style="text-align:center">P</span>
+            <span style="text-align:center">Pts</span>
+          </div>
+        </div>
+        <div class="classement-row">
+          <span class="rank top3">1</span>
+          <span class="team-name"><strong>PSG</strong></span>
+          <span class="stat-col">27</span><span class="stat-col">21</span><span class="stat-col">3</span><span class="stat-col">3</span>
+          <span class="pts">66</span>
+        </div>
+        <div class="classement-row">
+          <span class="rank top3">2</span>
+          <span class="team-name">Marseille</span>
+          <span class="stat-col">27</span><span class="stat-col">17</span><span class="stat-col">4</span><span class="stat-col">6</span>
+          <span class="pts">55</span>
+        </div>
+        <div class="classement-row">
+          <span class="rank top3">3</span>
+          <span class="team-name">Monaco</span>
+          <span class="stat-col">27</span><span class="stat-col">16</span><span class="stat-col">5</span><span class="stat-col">6</span>
+          <span class="pts">53</span>
+        </div>
+        <div class="classement-row">
+          <span class="rank">4</span>
+          <span class="team-name">Lille</span>
+          <span class="stat-col">27</span><span class="stat-col">15</span><span class="stat-col">6</span><span class="stat-col">6</span>
+          <span class="pts">51</span>
+        </div>
+        <div class="classement-row">
+          <span class="rank">5</span>
+          <span class="team-name">Lyon</span>
+          <span class="stat-col">27</span><span class="stat-col">13</span><span class="stat-col">5</span><span class="stat-col">9</span>
+          <span class="pts">44</span>
+        </div>
+        <div class="classement-row">
+          <span class="rank">6</span>
+          <span class="team-name">Nice</span>
+          <span class="stat-col">27</span><span class="stat-col">11</span><span class="stat-col">7</span><span class="stat-col">9</span>
+          <span class="pts">40</span>
+        </div>
+      </div>
+
+      <!-- LONG FORM OPINIONS -->
+      <div style="margin-top:2.5rem">
+        <div class="section-header" style="margin-bottom:1.5rem">
+          <span class="section-label section-label-accent">Opinion</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="long-form">
+          <p class="long-form-tag">Chronique</p>
+          <h3 class="long-form-title">« Le PSG n'a plus besoin de prouver. Il impose. »</h3>
+          <p class="long-form-author">par Martin Duhamel — 16 mars 2026</p>
+        </div>
+        <div class="long-form">
+          <p class="long-form-tag">Débat</p>
+          <h3 class="long-form-title">« Dembélé Ballon d'Or : mérite ou narration ? »</h3>
+          <p class="long-form-author">par Sophie Arnaud — 15 mars 2026</p>
+        </div>
+        <div class="long-form">
+          <p class="long-form-tag">Tactique</p>
+          <h3 class="long-form-title">« Le 4-3-3 de Luis Enrique, la machine la plus efficace d'Europe »</h3>
+          <p class="long-form-author">par Raphaël Cros — 14 mars 2026</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR TRANSFERTS -->
+    <div>
+      <div class="section-header" style="margin-bottom:1.5rem">
+        <span class="section-label section-label-accent">Mercato</span>
+        <div class="section-line"></div>
+        <span class="section-label">Rumeurs & officiels</span>
+      </div>
+
+      <div class="classement" style="padding:1rem 1.5rem">
+        <div class="transfer-item">
+          <div class="transfer-icon">MZ</div>
+          <div class="transfer-body">
+            <p class="transfer-name">Zubimendi</p>
+            <p class="transfer-detail">Real Sociedad → PSG · 60M€</p>
+          </div>
+          <span class="transfer-badge tb-done">Officiel</span>
+        </div>
+        <div class="transfer-item">
+          <div class="transfer-icon">JN</div>
+          <div class="transfer-body">
+            <p class="transfer-name">Nkunku</p>
+            <p class="transfer-detail">Chelsea → Barça · prêt</p>
+          </div>
+          <span class="transfer-badge tb-rumour">Rumeur</span>
+        </div>
+        <div class="transfer-item">
+          <div class="transfer-icon">RS</div>
+          <div class="transfer-body">
+            <p class="transfer-name">Salah</p>
+            <p class="transfer-detail">Liverpool · Prolongation</p>
+          </div>
+          <span class="transfer-badge tb-done">Officiel</span>
+        </div>
+        <div class="transfer-item">
+          <div class="transfer-icon">KH</div>
+          <div class="transfer-body">
+            <p class="transfer-name">Khvicha Kvaratskhelia</p>
+            <p class="transfer-detail">PSG ↔ Naples · fin de prêt ?</p>
+          </div>
+          <span class="transfer-badge tb-hot">Chaud</span>
+        </div>
+        <div class="transfer-item">
+          <div class="transfer-icon">VM</div>
+          <div class="transfer-body">
+            <p class="transfer-name">Vinicius Jr</p>
+            <p class="transfer-detail">Real Madrid → Saudi Pro ?</p>
+          </div>
+          <span class="transfer-badge tb-rumour">Rumeur</span>
+        </div>
+        <div class="transfer-item">
+          <div class="transfer-icon">JB</div>
+          <div class="transfer-body">
+            <p class="transfer-name">Jude Bellingham</p>
+            <p class="transfer-detail">Real Madrid · Retour post-blessure</p>
+          </div>
+          <span class="transfer-badge tb-done">Confirmé</span>
+        </div>
+      </div>
+
+      <!-- PROCHAINS MATCHS -->
+      <div style="margin-top:2rem">
+        <div class="section-header" style="margin-bottom:1.2rem">
+          <span class="section-label section-label-accent">Agenda</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="classement" style="padding:0.5rem 0">
+          <div style="padding:0.8rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:13px">
+            <span style="color:var(--muted);font-size:11px;letter-spacing:0.05em">CL · Auj. 21h</span>
+            <span style="font-weight:500">Chelsea – <span style="color:var(--accent)">PSG</span></span>
+            <span style="font-size:11px;color:var(--accent2)">Retour</span>
+          </div>
+          <div style="padding:0.8rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:13px">
+            <span style="color:var(--muted);font-size:11px;letter-spacing:0.05em">CL · 18 mars</span>
+            <span>Arsenal – Bayern</span>
+            <span style="font-size:11px;color:var(--muted)">8e Ret.</span>
+          </div>
+          <div style="padding:0.8rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:13px">
+            <span style="color:var(--muted);font-size:11px;letter-spacing:0.05em">L1 · 22 mars</span>
+            <span><span style="color:var(--accent)">PSG</span> – Monaco</span>
+            <span style="font-size:11px;color:var(--muted)">Choc</span>
+          </div>
+          <div style="padding:0.8rem 1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:13px">
+            <span style="color:var(--muted);font-size:11px;letter-spacing:0.05em">L1 · 23 mars</span>
+            <span>OM – Nice</span>
+            <span style="font-size:11px;color:var(--muted)">Derby</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ALERTEDEBATFOOT</div>
+  <p>© 2026 Alertedebatfoot — Média indépendant dédié au football</p>
+  <div style="display:flex;gap:1.5rem">
+    <a href="#" style="color:var(--muted)">À propos</a>
+    <a href="#" style="color:var(--muted)">Contact</a>
+    <a href="#" style="color:var(--muted)">Newsletter</a>
+  </div>
+</footer>
+
+</body>
+</html>
